@@ -1,0 +1,403 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>News & Updates - Vance & Hines Racing</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/swiper@10/swiper-bundle.min.css"/>
+  <link href="https://cdn.jsdelivr.net/npm/aos@2.3.4/dist/aos.css" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css" crossorigin="anonymous" />
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            'harley-orange': '#ff6600',
+            'harley-black': '#121212',
+            'harley-red': '#b90000',
+          }
+        }
+      }
+    }
+  </script>
+</head>
+<body class="bg-white text-gray-800">
+  <!-- Navbar -->
+  <nav id="navbar" class="bg-white shadow-md py-3 px-4 flex items-center justify-between fixed top-0 left-0 right-0 z-50 transition-transform duration-300">
+    <!-- Logo -->
+    <div class="flex items-center space-x-2">
+      <img src="https://www.freepnglogos.com/uploads/speed-racer-png-logo/racing-eshop-stickers-png-logo-31.png" alt="Vance & Hines Racing Logo" class="h-10 w-auto">
+    </div>
+
+    <!-- Desktop Menu -->
+    <ul class="hidden md:flex space-x-6 text-black font-sans">
+      <li><a href="index.html" class="hover:text-red-600">Home</a></li>
+    <li><a href="products.html" class="hover:text-red-600">Products</a></li>
+    <li><a href="news.html" class="hover:text-red-600">News</a></li>
+    <li><a href="about.html" class="hover:text-red-600">About</a></li>
+    <li><a href="contact.html" class="hover:text-red-600">Contact Support</a></li>
+    </ul>
+
+    <!-- Icons & Hamburger -->
+    <div class="flex items-center space-x-4 text-black text-lg md:space-x-6">
+      <a href="#" aria-label="Language Selection"><i class="fas fa-globe"></i></a>
+      <a href="#" aria-label="Shopping Cart"><i class="fas fa-shopping-cart"></i></a>
+      <a href="#" aria-label="User Account"><i class="fas fa-user"></i></a>
+
+      <!-- Hamburger (Mobile only) -->
+      <button class="md:hidden text-xl" aria-label="Toggle Menu" onclick="toggleSidebar()">
+        <i class="fas fa-bars"></i>
+      </button>
+    </div>
+  </nav>
+
+  <!-- Sidebar -->
+  <div id="mobileSidebar" class="fixed top-0 left-0 w-64 h-full bg-white text-black transform -translate-x-full transition-transform duration-300 z-50">
+    <div class="flex justify-between items-center p-4 border-b border-gray-700">
+      <h2 class="text-lg font-bold">Menu</h2>
+      <button onclick="toggleSidebar()" aria-label="Close Menu"><i class="fas fa-times text-black text-xl"></i></button>
+    </div>
+    <ul class="flex flex-col space-y-4 p-4">
+      <li><a href="index.html" class="hover:text-red-600">Home</a></li>
+    <li><a href="products.html" class="hover:text-red-600">Products</a></li>
+    <li><a href="news.html" class="hover:text-red-600">News</a></li>
+    <li><a href="about.html" class="hover:text-red-600">About</a></li>
+    <li><a href="contact.html" class="hover:text-red-600">Contact Support</a></li>
+    </ul>
+  </div>
+
+  <!-- Overlay (optional blur background) -->
+  <div id="sidebarOverlay" class="hidden fixed inset-0 bg-black bg-opacity-50 z-40" onclick="toggleSidebar()"></div>
+
+  <!-- News Hero Section -->
+  <section class="relative w-full h-[50vh] md:h-[60vh] bg-cover bg-center" style="background-image: linear-gradient(rgba(0,0,0,0.7), rgba(0,0,0,0.7)), url('assets/img/1.png');">
+    <div class="absolute inset-0 flex flex-col items-center justify-center text-center text-white px-4">
+      <h1 class="text-4xl md:text-6xl font-bold uppercase mb-4 tracking-wider" data-aos="fade-up">Latest News</h1>
+      <p class="text-xl max-w-3xl mx-auto" data-aos="fade-up" data-aos-delay="100">
+        Stay updated with the latest from Vance & Hines Racing
+      </p>
+    </div>
+  </section>
+
+  <!-- Main News Section -->
+  <section class="py-12 px-4 md:px-8 bg-white">
+    <div class="max-w-7xl mx-auto">
+      <!-- Section Title -->
+      <div class="text-center mb-16">
+        <h2 class="text-3xl md:text-4xl font-bold uppercase mb-3" data-aos="fade-up">Harley-Davidson News</h2>
+        <div class="w-24 h-1 bg-harley-red mx-auto mb-4" data-aos="fade-up" data-aos-delay="100"></div>
+        <p class="max-w-2xl mx-auto text-gray-600" data-aos="fade-up" data-aos-delay="200">
+          Latest updates, product launches, and events from the world of Harley-Davidson exhaust systems
+        </p>
+      </div>
+
+      <!-- News Grid -->
+      <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
+        <!-- News Item 1 -->
+        <article class="bg-gray-50 rounded-xl overflow-hidden shadow-md transition-all duration-300 hover:shadow-xl hover:-translate-y-1" data-aos="fade-up">
+          <div class="relative">
+            <img src="assets/img/1.png" alt="New exhaust system launch" class="w-full h-60 object-cover">
+            <div class="absolute top-4 right-4 bg-harley-red text-white px-3 py-1 rounded-full text-sm font-bold">
+              New
+            </div>
+          </div>
+          <div class="p-6">
+            <div class="flex items-center text-gray-500 text-sm mb-3">
+              <span><i class="far fa-calendar-alt mr-2"></i>August 5, 2025</span>
+              <span class="mx-3">|</span>
+              <span><i class="far fa-user mr-2"></i>Admin</span>
+            </div>
+            <h3 class="text-xl font-bold mb-3">New Titanium Exhaust Line for Road Glide Models</h3>
+            <p class="text-gray-600 mb-4">
+              We're excited to announce our new lightweight titanium exhaust systems designed specifically for Road Glide models, offering enhanced performance and that signature Harley rumble.
+            </p>
+            <a href="#" class="text-harley-red font-semibold hover:underline inline-flex items-center">
+              Read More <i class="fas fa-arrow-right ml-2 text-sm"></i>
+            </a>
+          </div>
+        </article>
+
+        <!-- News Item 2 -->
+        <article class="bg-gray-50 rounded-xl overflow-hidden shadow-md transition-all duration-300 hover:shadow-xl hover:-translate-y-1" data-aos="fade-up" data-aos-delay="100">
+          <div class="relative">
+            <img src="assets/img/2.png" alt="Motorcycle racing event" class="w-full h-60 object-cover">
+            <div class="absolute top-4 right-4 bg-harley-black text-white px-3 py-1 rounded-full text-sm font-bold">
+              Event
+            </div>
+          </div>
+          <div class="p-6">
+            <div class="flex items-center text-gray-500 text-sm mb-3">
+              <span><i class="far fa-calendar-alt mr-2"></i>July 28, 2025</span>
+              <span class="mx-3">|</span>
+              <span><i class="far fa-user mr-2"></i>Admin</span>
+            </div>
+            <h3 class="text-xl font-bold mb-3">Vance & Hines Dominates Southeast Asian Custom Bike Show</h3>
+            <p class="text-gray-600 mb-4">
+              Our team took home three awards at the prestigious Southeast Asian Custom Bike Show, showcasing our latest exhaust innovations on modified Sportster and Softail models.
+            </p>
+            <a href="#" class="text-harley-red font-semibold hover:underline inline-flex items-center">
+              Read More <i class="fas fa-arrow-right ml-2 text-sm"></i>
+            </a>
+          </div>
+        </article>
+
+        <!-- News Item 3 -->
+        <article class="bg-gray-50 rounded-xl overflow-hidden shadow-md transition-all duration-300 hover:shadow-xl hover:-translate-y-1" data-aos="fade-up" data-aos-delay="200">
+          <div class="relative">
+            <img src="assets/img/3.png" alt="Technical article" class="w-full h-60 object-cover">
+            <div class="absolute top-4 right-4 bg-gray-700 text-white px-3 py-1 rounded-full text-sm font-bold">
+              Tech
+            </div>
+          </div>
+          <div class="p-6">
+            <div class="flex items-center text-gray-500 text-sm mb-3">
+              <span><i class="far fa-calendar-alt mr-2"></i>July 15, 2025</span>
+              <span class="mx-3">|</span>
+              <span><i class="far fa-user mr-2"></i>Admin</span>
+            </div>
+            <h3 class="text-xl font-bold mb-3">The Science Behind Our Signature Harley Sound</h3>
+            <p class="text-gray-600 mb-4">
+              Discover how our engineers perfected the iconic Harley rumble through advanced acoustic engineering and precision exhaust tuning techniques.
+            </p>
+            <a href="#" class="text-harley-red font-semibold hover:underline inline-flex items-center">
+              Read More <i class="fas fa-arrow-right ml-2 text-sm"></i>
+            </a>
+          </div>
+        </article>
+
+        <!-- News Item 4 -->
+        <article class="bg-gray-50 rounded-xl overflow-hidden shadow-md transition-all duration-300 hover:shadow-xl hover:-translate-y-1" data-aos="fade-up">
+          <div class="relative">
+            <img src="assets/img/4.png" alt="New product announcement" class="w-full h-60 object-cover">
+            <div class="absolute top-4 right-4 bg-harley-orange text-white px-3 py-1 rounded-full text-sm font-bold">
+              Launch
+            </div>
+          </div>
+          <div class="p-6">
+            <div class="flex items-center text-gray-500 text-sm mb-3">
+              <span><i class="far fa-calendar-alt mr-2"></i>June 30, 2025</span>
+              <span class="mx-3">|</span>
+              <span><i class="far fa-user mr-2"></i>Admin</span>
+            </div>
+            <h3 class="text-xl font-bold mb-3">Carbon Fiber Series Now Available for CVO Models</h3>
+            <p class="text-gray-600 mb-4">
+              Introducing our premium carbon fiber exhaust line designed specifically for Harley CVO models, combining lightweight performance with stunning aesthetics.
+            </p>
+            <a href="#" class="text-harley-red font-semibold hover:underline inline-flex items-center">
+              Read More <i class="fas fa-arrow-right ml-2 text-sm"></i>
+            </a>
+          </div>
+        </article>
+
+        <!-- News Item 5 -->
+        <article class="bg-gray-50 rounded-xl overflow-hidden shadow-md transition-all duration-300 hover:shadow-xl hover:-translate-y-1" data-aos="fade-up" data-aos-delay="100">
+          <div class="relative">
+            <img src="assets/img/5.png" alt="Charity event" class="w-full h-60 object-cover">
+            <div class="absolute top-4 right-4 bg-harley-red text-white px-3 py-1 rounded-full text-sm font-bold">
+              Community
+            </div>
+          </div>
+          <div class="p-6">
+            <div class="flex items-center text-gray-500 text-sm mb-3">
+              <span><i class="far fa-calendar-alt mr-2"></i>June 18, 2025</span>
+              <span class="mx-3">|</span>
+              <span><i class="far fa-user mr-2"></i>Admin</span>
+            </div>
+            <h3 class="text-xl font-bold mb-3">Annual Ride for Charity Raises $50,000</h3>
+            <p class="text-gray-600 mb-4">
+              Over 300 Harley riders joined our annual charity ride, raising funds for children's hospitals across Indonesia. See highlights from this incredible event.
+            </p>
+            <a href="#" class="text-harley-red font-semibold hover:underline inline-flex items-center">
+              Read More <i class="fas fa-arrow-right ml-2 text-sm"></i>
+            </a>
+          </div>
+        </article>
+
+        <!-- News Item 6 -->
+        <article class="bg-gray-50 rounded-xl overflow-hidden shadow-md transition-all duration-300 hover:shadow-xl hover:-translate-y-1" data-aos="fade-up" data-aos-delay="200">
+          <div class="relative">
+            <img src="assets/img/6.png" alt="Workshop tour" class="w-full h-60 object-cover">
+            <div class="absolute top-4 right-4 bg-gray-700 text-white px-3 py-1 rounded-full text-sm font-bold">
+              Behind the Scenes
+            </div>
+          </div>
+          <div class="p-6">
+            <div class="flex items-center text-gray-500 text-sm mb-3">
+              <span><i class="far fa-calendar-alt mr-2"></i>June 5, 2025</span>
+              <span class="mx-3">|</span>
+              <span><i class="far fa-user mr-2"></i>Admin</span>
+            </div>
+            <h3 class="text-xl font-bold mb-3">Inside Our Manufacturing Facility: Crafting Perfection</h3>
+            <p class="text-gray-600 mb-4">
+              Take an exclusive tour of our state-of-the-art manufacturing facility where every Vance & Hines exhaust is meticulously crafted by our expert technicians.
+            </p>
+            <a href="#" class="text-harley-red font-semibold hover:underline inline-flex items-center">
+              Read More <i class="fas fa-arrow-right ml-2 text-sm"></i>
+            </a>
+          </div>
+        </article>
+      </div>
+
+      <!-- Pagination -->
+      <div class="mt-16 flex justify-center">
+        <nav class="inline-flex items-center space-x-1">
+          <a href="#" class="px-4 py-2 text-gray-500 hover:text-harley-red">
+            <i class="fas fa-chevron-left"></i>
+          </a>
+          <a href="#" class="px-4 py-2 bg-harley-red text-white rounded-full">1</a>
+          <a href="#" class="px-4 py-2 hover:text-harley-red">2</a>
+          <a href="#" class="px-4 py-2 hover:text-harley-red">3</a>
+          <a href="#" class="px-4 py-2 hover:text-harley-red">4</a>
+          <span class="px-2 text-gray-400">...</span>
+          <a href="#" class="px-4 py-2 hover:text-harley-red">8</a>
+          <a href="#" class="px-4 py-2 text-gray-500 hover:text-harley-red">
+            <i class="fas fa-chevron-right"></i>
+          </a>
+        </nav>
+      </div>
+    </div>
+  </section>
+
+  <!-- Newsletter Section -->
+  <section class="py-16 px-4 bg-harley-black text-white">
+    <div class="max-w-4xl mx-auto text-center">
+      <h2 class="text-3xl font-bold uppercase mb-4" data-aos="fade-up">Stay Updated</h2>
+      <p class="text-xl mb-8 max-w-2xl mx-auto" data-aos="fade-up" data-aos-delay="100">
+        Subscribe to our newsletter for the latest product releases, events, and Harley-Davidson news
+      </p>
+      
+      <form class="max-w-2xl mx-auto flex flex-col sm:flex-row gap-4" data-aos="fade-up" data-aos-delay="200">
+        <input 
+          type="email" 
+          placeholder="Your email address" 
+          class="flex-grow px-6 py-3 rounded-full bg-gray-800 text-white border border-gray-700 focus:outline-none focus:ring-2 focus:ring-harley-red"
+          required
+        >
+        <button 
+          type="submit" 
+          class="bg-harley-red hover:bg-harley-orange text-white font-bold px-8 py-3 rounded-full uppercase transition-colors duration-300"
+        >
+          Subscribe
+        </button>
+      </form>
+    </div>
+  </section>
+
+  <footer class="bg-black text-white px-6 md:px-12 py-10">
+    <!-- Grid Atas -->
+    <div class="grid grid-cols-1 md:grid-cols-4 gap-8 mb-10">
+  
+      <!-- Kolom 1: Subscribe + Sosial Media -->
+      <div>
+        <h3 class="text-lg font-bold mb-4">Subscribe</h3>
+        <form class="flex items-center border border-gray-600 rounded overflow-hidden mb-4">
+          <input type="email" placeholder="Your email" class="bg-black text-white px-3 py-2 w-full outline-none" required />
+          <button type="submit" class="bg-red-600 px-4 py-2 text-white hover:bg-red-700">
+            Subscribe
+          </button>
+        </form>
+        <div class="flex gap-4 text-xl">
+          <a href="#" class="hover:text-red-500" aria-label="Facebook"><i class="fab fa-facebook-f"></i></a>
+          <a href="#" class="hover:text-red-500" aria-label="Instagram"><i class="fab fa-instagram"></i></a>
+          <a href="#" class="hover:text-red-500" aria-label="Twitter"><i class="fab fa-twitter"></i></a>
+          <a href="#" class="hover:text-red-500" aria-label="YouTube"><i class="fab fa-youtube"></i></a>
+        </div>
+      </div>
+  
+      <!-- Kolom 2: Products -->
+      <div>
+        <h3 class="text-lg font-bold mb-4">Products</h3>
+        <ul class="space-y-2 text-sm">
+          <li><a href="products.html" class="hover:text-red-500">Exhaust Systems</a></li>
+          <li><a href="products.html" class="hover:text-red-500">Fuel Systems</a></li>
+          <li><a href="products.html" class="hover:text-red-500">Air Intakes</a></li>
+          <li><a href="products.html" class="hover:text-red-500">Accessories</a></li>
+        </ul>
+      </div>
+  
+      <!-- Kolom 3: Connect -->
+      <div>
+        <h3 class="text-lg font-bold mb-4">Connect</h3>
+        <ul class="space-y-2 text-sm">
+          <li><a href="#" class="hover:text-red-500">Contact Us</a></li>
+          <li><a href="#" class="hover:text-red-500">Support</a></li>
+          <li><a href="#" class="hover:text-red-500">Dealer Locator</a></li>
+          <li><a href="#" class="hover:text-red-500">FAQs</a></li>
+        </ul>
+      </div>
+  
+      <!-- Kolom 4: Company -->
+      <div>
+        <h3 class="text-lg font-bold mb-4">Company</h3>
+        <ul class="space-y-2 text-sm">
+          <li><a href="about.html" class="hover:text-red-500">About Us</a></li>
+          <li><a href="news.html" class="hover:text-red-500">News</a></li>
+          <li><a href="#" class="hover:text-red-500">Terms & Conditions</a></li>
+          <li><a href="#" class="hover:text-red-500">Privacy Policy</a></li>
+        </ul>
+      </div>
+    </div>
+  
+    <!-- Bawah: Copyright -->
+    <div class="border-t border-gray-700 pt-6 text-sm flex flex-col md:flex-row items-center justify-between gap-4">
+      <p>© <span id="currentYear"></span> Vance & Hines. All rights reserved.</p>
+      <div class="flex items-center gap-4">
+        <img src="https://upload.wikimedia.org/wikipedia/commons/5/5e/Visa_Inc._logo.svg" alt="Visa" class="h-5 object-contain" loading="lazy" />
+        <img src="https://upload.wikimedia.org/wikipedia/commons/2/2a/Mastercard-logo.svg" alt="MasterCard" class="h-5 object-contain" loading="lazy" />
+        <img src="https://upload.wikimedia.org/wikipedia/commons/b/b5/PayPal.svg" alt="PayPal" class="h-5 object-contain" loading="lazy" />
+        <img src="https://upload.wikimedia.org/wikipedia/commons/4/46/Bitcoin.svg" alt="Crypto" class="h-5 object-contain" loading="lazy" />
+      </div>
+    </div>
+  </footer>
+
+  <script src="https://cdn.jsdelivr.net/npm/aos@2.3.4/dist/aos.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/swiper@10/swiper-bundle.min.js"></script>
+  <script>
+    // Fungsi toggle sidebar
+    function toggleSidebar() {
+      const sidebar = document.getElementById('mobileSidebar');
+      const overlay = document.getElementById('sidebarOverlay');
+      sidebar.classList.toggle('-translate-x-full');
+      overlay.classList.toggle('hidden');
+    }
+
+    // Inisialisasi AOS setelah DOM selesai dimuat
+    document.addEventListener("DOMContentLoaded", function () {
+      // Inisialisasi AOS
+      AOS.init({
+        duration: 800,
+        once: true,
+        offset: 50
+      });
+
+      // Set tahun di footer
+      document.getElementById('currentYear').textContent = new Date().getFullYear();
+
+      // Event listener untuk keyboard (ESC)
+      document.addEventListener('keydown', (e) => {
+        const sidebar = document.getElementById('mobileSidebar');
+        if(e.key === 'Escape' && !sidebar.classList.contains('-translate-x-full')) {
+          toggleSidebar();
+        }
+      });
+    });
+
+    // Hide navbar saat scroll down (opsional)
+    let lastScrollTop = 0;
+    window.addEventListener('scroll', function() {
+      let scrollTop = window.scrollY || document.documentElement.scrollTop;
+      const navbar = document.getElementById('navbar');
+      
+      if (scrollTop > lastScrollTop && scrollTop > 100) {
+        // Scroll down
+        navbar.style.transform = 'translateY(-100%)';
+      } else {
+        // Scroll up
+        navbar.style.transform = 'translateY(0)';
+      }
+      lastScrollTop = scrollTop;
+    });
+  </script>
+</body>
+</html>

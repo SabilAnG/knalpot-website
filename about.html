@@ -1,0 +1,590 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>About Us - Vance & Hines Racing</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link href="https://cdn.jsdelivr.net/npm/aos@2.3.4/dist/aos.css" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css" crossorigin="anonymous" />
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            primary: '#e10600',
+            dark: '#0f172a',
+            light: '#f8fafc'
+          }
+        }
+      }
+    }
+  </script>
+  <style>
+    .timeline-item::before {
+      content: '';
+      position: absolute;
+      top: 0;
+      left: 50%;
+      transform: translateX(-50%);
+      width: 2px;
+      height: 100%;
+      background-color: #e10600;
+    }
+    
+    @media (max-width: 768px) {
+      .timeline-item::before {
+        left: 20px;
+      }
+    }
+    
+    .team-member:hover img {
+      transform: scale(1.05);
+      filter: brightness(0.9);
+    }
+    
+    .values-card {
+      transition: all 0.3s ease;
+      border: 1px solid #e5e7eb;
+    }
+    
+    .values-card:hover {
+      transform: translateY(-5px);
+      box-shadow: 0 10px 25px -5px rgba(0, 0, 0, 0.1);
+      border-color: #e10600;
+    }
+  </style>
+</head>
+<body class="bg-white text-gray-800">
+ <!-- Navbar -->
+<nav id="navbar" class="bg-white shadow-md py-3 px-4 flex items-center justify-between fixed top-0 left-0 right-0 z-50 transition-transform duration-300">
+  <!-- Logo -->
+  <div class="flex items-center space-x-2">
+    <img src="https://www.freepnglogos.com/uploads/speed-racer-png-logo/racing-eshop-stickers-png-logo-31.png" alt="Vance & Hines Racing Logo" class="h-10 w-auto">
+  </div>
+
+  <!-- Desktop Menu -->
+  <ul class="hidden md:flex space-x-6 text-black font-sans">
+    <li><a href="index.html" class="hover:text-red-600">Home</a></li>
+    <li><a href="products.html" class="hover:text-red-600">Products</a></li>
+    <li><a href="news.html" class="hover:text-red-600">News</a></li>
+    <li><a href="about.html" class="hover:text-red-600">About</a></li>
+    <li><a href="contact.html" class="hover:text-red-600">Contact Support</a></li>
+  </ul>
+
+  <!-- Icons & Hamburger -->
+  <div class="flex items-center space-x-4 text-black text-lg md:space-x-6">
+    <a href="#" aria-label="Language Selection"><i class="fas fa-globe"></i></a>
+    <a href="#" aria-label="Shopping Cart"><i class="fas fa-shopping-cart"></i></a>
+    <a href="#" aria-label="User Account"><i class="fas fa-user"></i></a>
+
+    <!-- Hamburger (Mobile only) -->
+    <button class="md:hidden text-xl" aria-label="Toggle Menu" onclick="toggleSidebar()">
+      <i class="fas fa-bars"></i>
+    </button>
+  </div>
+</nav>
+
+<!-- Sidebar -->
+<div id="mobileSidebar" class="fixed top-0 left-0 w-64 h-full bg-white text-black transform -translate-x-full transition-transform duration-300 z-50">
+  <div class="flex justify-between items-center p-4 border-b border-gray-700">
+    <h2 class="text-lg font-bold">Menu</h2>
+    <button onclick="toggleSidebar()" aria-label="Close Menu"><i class="fas fa-times text-black text-xl"></i></button>
+  </div>
+  <ul class="flex flex-col space-y-4 p-4">
+    <li><a href="index.html" class="hover:text-red-600">Home</a></li>
+    <li><a href="products.html" class="hover:text-red-600">Products</a></li>
+    <li><a href="news.html" class="hover:text-red-600">News</a></li>
+    <li><a href="about.html" class="hover:text-red-600">About</a></li>
+    <li><a href="contact.html" class="hover:text-red-600">Contact Support</a></li>
+  </ul>
+</div>
+
+<!-- Overlay (optional blur background) -->
+<div id="sidebarOverlay" class="hidden fixed inset-0 bg-black bg-opacity-50 z-40" onclick="toggleSidebar()"></div>
+
+<!-- Hero Section -->
+<section class="pt-20 pb-16 md:pt-28 md:pb-24 bg-black text-white relative">
+  <div class="absolute inset-0 bg-cover bg-center opacity-30" style="background-image: url('https://images.unsplash.com/photo-1558981403-c5f9899a28bc?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=2070&q=80');"></div>
+  <div class="max-w-6xl mx-auto px-4 relative z-10">
+    <div class="grid grid-cols-1 lg:grid-cols-2 gap-12 items-center">
+      <div data-aos="fade-right">
+        <h1 class="text-4xl md:text-5xl font-bold uppercase mb-4">Our Racing Legacy</h1>
+        <p class="text-xl mb-8 max-w-2xl">
+          Vance & Hines has been at the forefront of motorcycle performance for over 40 years. 
+          Our passion for racing drives our innovation in exhaust technology.
+        </p>
+        <div class="flex space-x-4">
+          <a href="#history" class="bg-red-600 hover:bg-red-700 text-white font-semibold px-6 py-3 rounded-full transition duration-300">Our History</a>
+          <a href="#team" class="border border-white text-white font-semibold px-6 py-3 rounded-full hover:bg-white hover:text-black transition duration-300">Meet Our Team</a>
+        </div>
+      </div>
+      <div class="flex justify-center" data-aos="fade-left">
+        <div class="bg-gray-800 border-4 border-red-600 p-2 rounded-lg shadow-2xl">
+          <img src="https://images.unsplash.com/photo-1517846693594-1567da72af75?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=2074&q=80" 
+               alt="Vance & Hines Racing Team" 
+               class="w-full h-96 object-cover rounded-lg">
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- Mission Section -->
+<section class="py-16 bg-gray-50" id="mission">
+  <div class="max-w-6xl mx-auto px-4">
+    <div class="text-center mb-16" data-aos="fade-up">
+      <h2 class="text-3xl md:text-4xl font-bold uppercase mb-4">Our Mission</h2>
+      <div class="h-1 w-24 bg-red-600 mx-auto mb-6"></div>
+      <p class="text-xl max-w-3xl mx-auto">
+        To deliver the highest performing exhaust systems that enhance the riding experience 
+        and push the boundaries of motorcycle performance.
+      </p>
+    </div>
+    
+    <div class="grid grid-cols-1 md:grid-cols-3 gap-8">
+      <div class="values-card p-8 rounded-lg bg-white text-center" data-aos="fade-up" data-aos-delay="100">
+        <div class="w-16 h-16 bg-red-100 rounded-full flex items-center justify-center mx-auto mb-6">
+          <i class="fas fa-trophy text-red-600 text-2xl"></i>
+        </div>
+        <h3 class="text-xl font-bold mb-3">Performance</h3>
+        <p class="text-gray-600">
+          We engineer exhaust systems that maximize horsepower and torque while maintaining reliability.
+        </p>
+      </div>
+      
+      <div class="values-card p-8 rounded-lg bg-white text-center" data-aos="fade-up" data-aos-delay="200">
+        <div class="w-16 h-16 bg-red-100 rounded-full flex items-center justify-center mx-auto mb-6">
+          <i class="fas fa-cogs text-red-600 text-2xl"></i>
+        </div>
+        <h3 class="text-xl font-bold mb-3">Innovation</h3>
+        <p class="text-gray-600">
+          Constant R&D drives our cutting-edge designs that set industry standards.
+        </p>
+      </div>
+      
+      <div class="values-card p-8 rounded-lg bg-white text-center" data-aos="fade-up" data-aos-delay="300">
+        <div class="w-16 h-16 bg-red-100 rounded-full flex items-center justify-center mx-auto mb-6">
+          <i class="fas fa-flag-checkered text-red-600 text-2xl"></i>
+        </div>
+        <h3 class="text-xl font-bold mb-3">Racing Heritage</h3>
+        <p class="text-gray-600">
+          Our technology is proven on the track before it ever reaches the street.
+        </p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- History Timeline -->
+<section class="py-16 bg-white" id="history">
+  <div class="max-w-6xl mx-auto px-4">
+    <div class="text-center mb-16" data-aos="fade-up">
+      <h2 class="text-3xl md:text-4xl font-bold uppercase mb-4">Our History</h2>
+      <div class="h-1 w-24 bg-red-600 mx-auto mb-6"></div>
+      <p class="text-xl max-w-3xl mx-auto">
+        From humble beginnings to industry leader - our journey through the decades.
+      </p>
+    </div>
+    
+    <div class="relative">
+      <!-- Timeline line -->
+      <div class="hidden md:block absolute left-1/2 top-0 bottom-0 w-1 bg-red-600 transform -translate-x-1/2"></div>
+      
+      <!-- Timeline items -->
+      <div class="space-y-12 md:space-y-0">
+        <!-- Item 1 -->
+        <div class="timeline-item relative pl-0 md:pl-0 md:pr-1/2 pb-12 md:pb-24" data-aos="fade-right">
+          <div class="flex flex-col md:flex-row items-center">
+            <div class="md:w-1/2 md:pr-8 md:text-right mb-6 md:mb-0">
+              <div class="bg-gray-800 text-white p-6 rounded-lg shadow-lg">
+                <h3 class="text-xl font-bold mb-2">1980s - The Beginning</h3>
+                <p class="text-gray-300">
+                  Founded in a small garage with a passion for racing. Our first exhaust systems were hand-crafted for local racers.
+                </p>
+              </div>
+            </div>
+            <div class="md:w-1/2 md:pl-8">
+              <div class="bg-gray-200 border-2 border-dashed rounded-xl w-full h-64"></div>
+            </div>
+          </div>
+          <div class="absolute top-0 left-1/2 transform -translate-x-1/2 -translate-y-1/2 bg-red-600 rounded-full w-8 h-8 flex items-center justify-center border-4 border-white">
+            <span class="text-white font-bold">80</span>
+          </div>
+        </div>
+        
+        <!-- Item 2 -->
+        <div class="timeline-item relative pl-0 md:pl-1/2 md:pr-0 pb-12 md:pb-24" data-aos="fade-left">
+          <div class="flex flex-col md:flex-row items-center">
+            <div class="md:w-1/2 order-2 md:order-1">
+              <div class="bg-gray-200 border-2 border-dashed rounded-xl w-full h-64"></div>
+            </div>
+            <div class="md:w-1/2 md:pl-8 order-1 md:order-2 mb-6 md:mb-0">
+              <div class="bg-gray-800 text-white p-6 rounded-lg shadow-lg">
+                <h3 class="text-xl font-bold mb-2">1990s - National Recognition</h3>
+                <p class="text-gray-300">
+                  Expanded operations and gained national recognition with championship wins in AMA Pro Racing series.
+                </p>
+              </div>
+            </div>
+          </div>
+          <div class="absolute top-0 left-1/2 transform -translate-x-1/2 -translate-y-1/2 bg-red-600 rounded-full w-8 h-8 flex items-center justify-center border-4 border-white">
+            <span class="text-white font-bold">90</span>
+          </div>
+        </div>
+        
+        <!-- Item 3 -->
+        <div class="timeline-item relative pl-0 md:pl-0 md:pr-1/2 pb-12 md:pb-24" data-aos="fade-right">
+          <div class="flex flex-col md:flex-row items-center">
+            <div class="md:w-1/2 md:pr-8 md:text-right mb-6 md:mb-0">
+              <div class="bg-gray-800 text-white p-6 rounded-lg shadow-lg">
+                <h3 class="text-xl font-bold mb-2">2000s - Global Expansion</h3>
+                <p class="text-gray-300">
+                  Established international distribution and became OEM supplier for major motorcycle manufacturers.
+                </p>
+              </div>
+            </div>
+            <div class="md:w-1/2 md:pl-8">
+              <div class="bg-gray-200 border-2 border-dashed rounded-xl w-full h-64"></div>
+            </div>
+          </div>
+          <div class="absolute top-0 left-1/2 transform -translate-x-1/2 -translate-y-1/2 bg-red-600 rounded-full w-8 h-8 flex items-center justify-center border-4 border-white">
+            <span class="text-white font-bold">00</span>
+          </div>
+        </div>
+        
+        <!-- Item 4 -->
+        <div class="timeline-item relative pl-0 md:pl-1/2 md:pr-0" data-aos="fade-left">
+          <div class="flex flex-col md:flex-row items-center">
+            <div class="md:w-1/2 order-2 md:order-1">
+              <div class="bg-gray-200 border-2 border-dashed rounded-xl w-full h-64"></div>
+            </div>
+            <div class="md:w-1/2 md:pl-8 order-1 md:order-2 mb-6 md:mb-0">
+              <div class="bg-gray-800 text-white p-6 rounded-lg shadow-lg">
+                <h3 class="text-xl font-bold mb-2">Present - Industry Leader</h3>
+                <p class="text-gray-300">
+                  Continuing our legacy of innovation with state-of-the-art manufacturing and racing technology.
+                </p>
+              </div>
+            </div>
+          </div>
+          <div class="absolute top-0 left-1/2 transform -translate-x-1/2 -translate-y-1/2 bg-red-600 rounded-full w-8 h-8 flex items-center justify-center border-4 border-white">
+            <span class="text-white font-bold">Now</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- Team Section -->
+<section class="py-16 bg-gray-50" id="team">
+  <div class="max-w-6xl mx-auto px-4">
+    <div class="text-center mb-16" data-aos="fade-up">
+      <h2 class="text-3xl md:text-4xl font-bold uppercase mb-4">Our Racing Team</h2>
+      <div class="h-1 w-24 bg-red-600 mx-auto mb-6"></div>
+      <p class="text-xl max-w-3xl mx-auto">
+        Meet the passionate individuals who drive our innovation and racing success.
+      </p>
+    </div>
+    
+    <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-8">
+      <!-- Team Member 1 -->
+      <div class="team-member bg-white rounded-lg overflow-hidden shadow-lg" data-aos="fade-up" data-aos-delay="100">
+        <div class="overflow-hidden">
+          <div class="bg-gray-200 border-2 border-dashed rounded-xl w-full h-72"></div>
+        </div>
+        <div class="p-6">
+          <h3 class="text-xl font-bold mb-1">Terry Vance</h3>
+          <p class="text-red-600 font-semibold mb-3">Co-Founder & CEO</p>
+          <p class="text-gray-600">
+            Drag racing champion with over 100 career wins and multiple championships.
+          </p>
+          <div class="flex mt-4 space-x-3">
+            <a href="#" class="text-gray-500 hover:text-red-600"><i class="fab fa-linkedin-in"></i></a>
+            <a href="#" class="text-gray-500 hover:text-red-600"><i class="fab fa-twitter"></i></a>
+            <a href="#" class="text-gray-500 hover:text-red-600"><i class="fas fa-envelope"></i></a>
+          </div>
+        </div>
+      </div>
+      
+      <!-- Team Member 2 -->
+      <div class="team-member bg-white rounded-lg overflow-hidden shadow-lg" data-aos="fade-up" data-aos-delay="200">
+        <div class="overflow-hidden">
+          <div class="bg-gray-200 border-2 border-dashed rounded-xl w-full h-72"></div>
+        </div>
+        <div class="p-6">
+          <h3 class="text-xl font-bold mb-1">Byron Hines</h3>
+          <p class="text-red-600 font-semibold mb-3">Co-Founder & CTO</p>
+          <p class="text-gray-600">
+            Engineering mastermind behind our championship-winning exhaust systems.
+          </p>
+          <div class="flex mt-4 space-x-3">
+            <a href="#" class="text-gray-500 hover:text-red-600"><i class="fab fa-linkedin-in"></i></a>
+            <a href="#" class="text-gray-500 hover:text-red-600"><i class="fab fa-twitter"></i></a>
+            <a href="#" class="text-gray-500 hover:text-red-600"><i class="fas fa-envelope"></i></a>
+          </div>
+        </div>
+      </div>
+      
+      <!-- Team Member 3 -->
+      <div class="team-member bg-white rounded-lg overflow-hidden shadow-lg" data-aos="fade-up" data-aos-delay="300">
+        <div class="overflow-hidden">
+          <div class="bg-gray-200 border-2 border-dashed rounded-xl w-full h-72"></div>
+        </div>
+        <div class="p-6">
+          <h3 class="text-xl font-bold mb-1">Sarah Johnson</h3>
+          <p class="text-red-600 font-semibold mb-3">Lead R&D Engineer</p>
+          <p class="text-gray-600">
+            15 years experience in exhaust system design and performance optimization.
+          </p>
+          <div class="flex mt-4 space-x-3">
+            <a href="#" class="text-gray-500 hover:text-red-600"><i class="fab fa-linkedin-in"></i></a>
+            <a href="#" class="text-gray-500 hover:text-red-600"><i class="fab fa-twitter"></i></a>
+            <a href="#" class="text-gray-500 hover:text-red-600"><i class="fas fa-envelope"></i></a>
+          </div>
+        </div>
+      </div>
+      
+      <!-- Team Member 4 -->
+      <div class="team-member bg-white rounded-lg overflow-hidden shadow-lg" data-aos="fade-up" data-aos-delay="400">
+        <div class="overflow-hidden">
+          <div class="bg-gray-200 border-2 border-dashed rounded-xl w-full h-72"></div>
+        </div>
+        <div class="p-6">
+          <h3 class="text-xl font-bold mb-1">Mike Rodriguez</h3>
+          <p class="text-red-600 font-semibold mb-3">Chief Racing Technician</p>
+          <p class="text-gray-600">
+            Professional racer turned technician with 20+ years in motorcycle performance.
+          </p>
+          <div class="flex mt-4 space-x-3">
+            <a href="#" class="text-gray-500 hover:text-red-600"><i class="fab fa-linkedin-in"></i></a>
+            <a href="#" class="text-gray-500 hover:text-red-600"><i class="fab fa-twitter"></i></a>
+            <a href="#" class="text-gray-500 hover:text-red-600"><i class="fas fa-envelope"></i></a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- Achievements Section -->
+<section class="py-16 bg-red-600 text-white">
+  <div class="max-w-6xl mx-auto px-4">
+    <div class="text-center mb-16" data-aos="fade-up">
+      <h2 class="text-3xl md:text-4xl font-bold uppercase mb-4">Our Achievements</h2>
+      <div class="h-1 w-24 bg-white mx-auto mb-6"></div>
+    </div>
+    
+    <div class="grid grid-cols-2 md:grid-cols-4 gap-8 text-center">
+      <div data-aos="fade-up" data-aos-delay="100">
+        <div class="text-4xl md:text-5xl font-bold mb-2">40+</div>
+        <div class="text-lg">Years in Business</div>
+      </div>
+      <div data-aos="fade-up" data-aos-delay="200">
+        <div class="text-4xl md:text-5xl font-bold mb-2">200+</div>
+        <div class="text-lg">Championship Wins</div>
+      </div>
+      <div data-aos="fade-up" data-aos-delay="300">
+        <div class="text-4xl md:text-5xl font-bold mb-2">1M+</div>
+        <div class="text-lg">Systems Sold</div>
+      </div>
+      <div data-aos="fade-up" data-aos-delay="400">
+        <div class="text-4xl md:text-5xl font-bold mb-2">50+</div>
+        <div class="text-lg">Patents Held</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- Gallery Section -->
+<section class="py-16 bg-white">
+  <div class="max-w-6xl mx-auto px-4">
+    <div class="text-center mb-16" data-aos="fade-up">
+      <h2 class="text-3xl md:text-4xl font-bold uppercase mb-4">Behind the Scenes</h2>
+      <div class="h-1 w-24 bg-red-600 mx-auto mb-6"></div>
+      <p class="text-xl max-w-3xl mx-auto">
+        A glimpse into our world of innovation, manufacturing, and racing.
+      </p>
+    </div>
+    
+    <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+      <div class="relative group overflow-hidden rounded-lg" data-aos="fade-up" data-aos-delay="100">
+        <div class="bg-gray-200 border-2 border-dashed rounded-xl w-full h-64"></div>
+        <div class="absolute inset-0 bg-black bg-opacity-60 flex items-center justify-center opacity-0 group-hover:opacity-100 transition-opacity">
+          <span class="text-white font-bold">Manufacturing Facility</span>
+        </div>
+      </div>
+      
+      <div class="relative group overflow-hidden rounded-lg" data-aos="fade-up" data-aos-delay="200">
+        <div class="bg-gray-200 border-2 border-dashed rounded-xl w-full h-64"></div>
+        <div class="absolute inset-0 bg-black bg-opacity-60 flex items-center justify-center opacity-0 group-hover:opacity-100 transition-opacity">
+          <span class="text-white font-bold">R&D Lab</span>
+        </div>
+      </div>
+      
+      <div class="relative group overflow-hidden rounded-lg" data-aos="fade-up" data-aos-delay="300">
+        <div class="bg-gray-200 border-2 border-dashed rounded-xl w-full h-64"></div>
+        <div class="absolute inset-0 bg-black bg-opacity-60 flex items-center justify-center opacity-0 group-hover:opacity-100 transition-opacity">
+          <span class="text-white font-bold">Race Day Preparation</span>
+        </div>
+      </div>
+      
+      <div class="md:col-span-2 relative group overflow-hidden rounded-lg" data-aos="fade-up" data-aos-delay="100">
+        <div class="bg-gray-200 border-2 border-dashed rounded-xl w-full h-64"></div>
+        <div class="absolute inset-0 bg-black bg-opacity-60 flex items-center justify-center opacity-0 group-hover:opacity-100 transition-opacity">
+          <span class="text-white font-bold">Championship Celebration</span>
+        </div>
+      </div>
+      
+      <div class="relative group overflow-hidden rounded-lg" data-aos="fade-up" data-aos-delay="200">
+        <div class="bg-gray-200 border-2 border-dashed rounded-xl w-full h-64"></div>
+        <div class="absolute inset-0 bg-black bg-opacity-60 flex items-center justify-center opacity-0 group-hover:opacity-100 transition-opacity">
+          <span class="text-white font-bold">Team Meeting</span>
+        </div>
+      </div>
+    </div>
+    
+    <div class="text-center mt-12">
+      <a href="#" class="inline-block border border-black text-black uppercase font-semibold py-2 px-6 rounded-full hover:bg-black hover:text-white transition-colors duration-300">
+        View More Photos
+      </a>
+    </div>
+  </div>
+</section>
+
+<!-- CTA Section -->
+<section class="py-16 bg-gray-900 text-white">
+  <div class="max-w-4xl mx-auto px-4 text-center">
+    <h2 class="text-3xl md:text-4xl font-bold uppercase mb-6" data-aos="fade-up">Join the Vance & Hines Family</h2>
+    <p class="text-xl mb-8 max-w-2xl mx-auto" data-aos="fade-up" data-aos-delay="100">
+      Experience the difference of racing-proven performance for your motorcycle.
+    </p>
+    <div class="flex flex-col sm:flex-row justify-center gap-4" data-aos="fade-up" data-aos-delay="200">
+      <a href="#products" class="bg-red-600 hover:bg-red-700 text-white font-semibold px-8 py-3 rounded-full transition duration-300">
+        Shop Products
+      </a>
+      <a href="#" class="border border-white text-white font-semibold px-8 py-3 rounded-full hover:bg-white hover:text-black transition duration-300">
+        Contact Us
+      </a>
+    </div>
+  </div>
+</section>
+
+<footer class="bg-black text-white px-6 md:px-12 py-10">
+  <!-- Grid Atas -->
+  <div class="grid grid-cols-1 md:grid-cols-4 gap-8 mb-10">
+
+    <!-- Kolom 1: Subscribe + Sosial Media -->
+    <div>
+      <h3 class="text-lg font-bold mb-4">Subscribe</h3>
+      <form class="flex items-center border border-gray-600 rounded overflow-hidden mb-4">
+        <input type="email" placeholder="Your email" class="bg-black text-white px-3 py-2 w-full outline-none" required />
+        <button type="submit" class="bg-red-600 px-4 py-2 text-white hover:bg-red-700">
+          Subscribe
+        </button>
+      </form>
+      <div class="flex gap-4 text-xl">
+        <a href="#" class="hover:text-red-500" aria-label="Facebook"><i class="fab fa-facebook-f"></i></a>
+        <a href="#" class="hover:text-red-500" aria-label="Instagram"><i class="fab fa-instagram"></i></a>
+        <a href="#" class="hover:text-red-500" aria-label="Twitter"><i class="fab fa-twitter"></i></a>
+        <a href="#" class="hover:text-red-500" aria-label="YouTube"><i class="fab fa-youtube"></i></a>
+      </div>
+    </div>
+
+    <!-- Kolom 2: Products -->
+    <div>
+      <h3 class="text-lg font-bold mb-4">Products</h3>
+      <ul class="space-y-2 text-sm">
+        <li><a href="#products" class="hover:text-red-500">Exhaust Systems</a></li>
+        <li><a href="#products" class="hover:text-red-500">Fuel Systems</a></li>
+        <li><a href="#products" class="hover:text-red-500">Air Intakes</a></li>
+        <li><a href="#products" class="hover:text-red-500">Accessories</a></li>
+      </ul>
+    </div>
+
+    <!-- Kolom 3: Connect -->
+    <div>
+      <h3 class="text-lg font-bold mb-4">Connect</h3>
+      <ul class="space-y-2 text-sm">
+        <li><a href="#" class="hover:text-red-500">Contact Us</a></li>
+        <li><a href="#" class="hover:text-red-500">Support</a></li>
+        <li><a href="#" class="hover:text-red-500">Dealer Locator</a></li>
+        <li><a href="#" class="hover:text-red-500">FAQs</a></li>
+      </ul>
+    </div>
+
+    <!-- Kolom 4: Company -->
+    <div>
+      <h3 class="text-lg font-bold mb-4">Company</h3>
+      <ul class="space-y-2 text-sm">
+        <li><a href="about.html" class="hover:text-red-500">About Us</a></li>
+        <li><a href="#" class="hover:text-red-500">Careers</a></li>
+        <li><a href="#" class="hover:text-red-500">Terms & Conditions</a></li>
+        <li><a href="#" class="hover:text-red-500">Privacy Policy</a></li>
+      </ul>
+    </div>
+  </div>
+
+  <!-- Bawah: Copyright -->
+  <div class="border-t border-gray-700 pt-6 text-sm flex flex-col md:flex-row items-center justify-between gap-4">
+    <p>© <span id="currentYear"></span> Vance & Hines. All rights reserved.</p>
+    <div class="flex items-center gap-4">
+      <img src="https://upload.wikimedia.org/wikipedia/commons/5/5e/Visa_Inc._logo.svg" alt="Visa" class="h-5 object-contain" loading="lazy" />
+      <img src="https://upload.wikimedia.org/wikipedia/commons/2/2a/Mastercard-logo.svg" alt="MasterCard" class="h-5 object-contain" loading="lazy" />
+      <img src="https://upload.wikimedia.org/wikipedia/commons/b/b5/PayPal.svg" alt="PayPal" class="h-5 object-contain" loading="lazy" />
+      <img src="https://upload.wikimedia.org/wikipedia/commons/4/46/Bitcoin.svg" alt="Crypto" class="h-5 object-contain" loading="lazy" />
+    </div>
+  </div>
+</footer>
+
+
+<script src="https://cdn.jsdelivr.net/npm/aos@2.3.4/dist/aos.js"></script>
+<script>
+    // Fungsi toggle sidebar
+    function toggleSidebar() {
+      const sidebar = document.getElementById('mobileSidebar');
+      const overlay = document.getElementById('sidebarOverlay');
+      sidebar.classList.toggle('-translate-x-full');
+      overlay.classList.toggle('hidden');
+    }
+
+    // Inisialisasi AOS setelah DOM selesai dimuat
+    document.addEventListener("DOMContentLoaded", function () {
+      // Inisialisasi AOS
+      AOS.init({
+        duration: 800,
+        once: true,
+        offset: 50
+      });
+
+      // Set tahun di footer
+      document.getElementById('currentYear').textContent = new Date().getFullYear();
+
+      // Event listener untuk keyboard (ESC)
+      document.addEventListener('keydown', (e) => {
+        const sidebar = document.getElementById('mobileSidebar');
+        if(e.key === 'Escape' && !sidebar.classList.contains('-translate-x-full')) {
+          toggleSidebar();
+        }
+      });
+    });
+
+    // Hide navbar saat scroll down
+    let lastScrollTop = 0;
+    window.addEventListener('scroll', function() {
+      let scrollTop = window.scrollY || document.documentElement.scrollTop;
+      const navbar = document.getElementById('navbar');
+      
+      if (scrollTop > lastScrollTop && scrollTop > 100) {
+        // Scroll down
+        navbar.style.transform = 'translateY(-100%)';
+      } else {
+        // Scroll up
+        navbar.style.transform = 'translateY(0)';
+      }
+      lastScrollTop = scrollTop;
+    });
+</script>
+</body>
+</html>

@@ -1,0 +1,429 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Vance & Hines Racing</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/swiper@10/swiper-bundle.min.css"/>
+  <link href="https://cdn.jsdelivr.net/npm/aos@2.3.4/dist/aos.css" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css" crossorigin="anonymous" />
+</head>
+<body class="bg-white text-gray-800">
+ <!-- Navbar -->
+<nav id="navbar" class="bg-white shadow-md py-3 px-4 flex items-center justify-between fixed top-0 left-0 right-0 z-50 transition-transform duration-300">
+  <!-- Logo -->
+  <div class="flex items-center space-x-2">
+    <img src="https://www.freepnglogos.com/uploads/speed-racer-png-logo/racing-eshop-stickers-png-logo-31.png" alt="Vance & Hines Racing Logo" class="h-10 w-auto">
+  </div>
+
+  <!-- Desktop Menu -->
+  <ul class="hidden md:flex space-x-6 text-black font-sans">
+    <li><a href="index.html" class="hover:text-red-600">Home</a></li>
+    <li><a href="products.html" class="hover:text-red-600">Products</a></li>
+    <li><a href="news.html" class="hover:text-red-600">News</a></li>
+    <li><a href="about.html" class="hover:text-red-600">About</a></li>
+    <li><a href="contact.html" class="hover:text-red-600">Contact Support</a></li>
+  </ul>
+
+  <!-- Icons & Hamburger -->
+  <div class="flex items-center space-x-4 text-black text-lg md:space-x-6">
+    <a href="#" aria-label="Language Selection"><i class="fas fa-globe"></i></a>
+    <a href="#" aria-label="Shopping Cart"><i class="fas fa-shopping-cart"></i></a>
+    <a href="#" aria-label="User Account"><i class="fas fa-user"></i></a>
+
+    <!-- Hamburger (Mobile only) -->
+    <button class="md:hidden text-xl" aria-label="Toggle Menu" onclick="toggleSidebar()">
+      <i class="fas fa-bars"></i>
+    </button>
+  </div>
+</nav>
+
+<!-- Sidebar -->
+<div id="mobileSidebar" class="fixed top-0 left-0 w-64 h-full bg-white text-black transform -translate-x-full transition-transform duration-300 z-50">
+  <div class="flex justify-between items-center p-4 border-b border-gray-700">
+    <h2 class="text-lg font-bold">Menu</h2>
+    <button onclick="toggleSidebar()" aria-label="Close Menu"><i class="fas fa-times text-black text-xl"></i></button>
+  </div>
+  <ul class="flex flex-col space-y-4 p-4">
+    <li><a href="index.html" class="hover:text-red-600">Home</a></li>
+    <li><a href="products.html" class="hover:text-red-600">Products</a></li>
+    <li><a href="news.html" class="hover:text-red-600">News</a></li>
+    <li><a href="about.html" class="hover:text-red-600">About</a></li>
+    <li><a href="contact.html" class="hover:text-red-600">Contact Support</a></li>
+  </ul>
+</div>
+
+<!-- Overlay (optional blur background) -->
+<div id="sidebarOverlay" class="hidden fixed inset-0 bg-black bg-opacity-50 z-40" onclick="toggleSidebar()"></div>
+
+<!-- Hero Section / Slider -->
+<section class="relative w-full h-[70vh] md:h-[85vh]">
+  <!-- Swiper -->
+  <div class="swiper heroSwiper h-full">
+    <div class="swiper-wrapper">
+
+      <!-- Slide 1 -->
+      <div class="swiper-slide bg-cover bg-center h-full relative" style="background-image: url('assets/img/1.png')">
+        <div class="absolute inset-0 bg-black bg-opacity-50 flex flex-col justify-center items-center text-center text-white px-4">
+          <h2 class="text-xl md:text-2xl font-medium mb-2">American Performance Legacy</h2>
+          <h1 class="text-4xl md:text-6xl font-bold mb-4">Race-Proven Exhaust Systems</h1>
+          <div class="flex flex-col sm:flex-row gap-4 mt-4">
+            <a href="#products" class="bg-red-600 text-white font-semibold px-6 py-2 rounded-full hover:bg-red-700 transition duration-300">SHOP EXHAUSTS</a>
+            <a href="fitment.html" class="bg-transparent border-2 border-white text-white font-semibold px-6 py-2 rounded-full hover:bg-white hover:text-black transition duration-300">CHECK COMPATIBILITY</a>
+          </div>
+        </div>
+      </div>
+
+      <!-- Slide 2 -->
+      <div class="swiper-slide bg-cover bg-center h-full relative" style="background-image: url('assets/img/2.png')">
+        <div class="absolute inset-0 bg-black bg-opacity-50 flex flex-col justify-center items-center text-center text-white px-4">
+          <h2 class="text-xl md:text-2xl font-medium mb-2">Track-Tested Technology</h2>
+          <h1 class="text-4xl md:text-6xl font-bold mb-4">50+ Racing Championships</h1>
+          <div class="flex flex-col sm:flex-row gap-4 mt-4">
+            <a href="#products" class="bg-red-600 text-white font-semibold px-6 py-2 rounded-full hover:bg-red-700 transition duration-300">SHOP EXHAUSTS</a>
+            <a href="racing.html" class="bg-transparent border-2 border-white text-white font-semibold px-6 py-2 rounded-full hover:bg-white hover:text-black transition duration-300">RACING HERITAGE</a>
+          </div>
+        </div>
+      </div>
+
+      <!-- Slide 3 -->
+      <div class="swiper-slide bg-cover bg-center h-full relative" style="background-image: url('assets/img/3.png')">
+        <div class="absolute inset-0 bg-black bg-opacity-50 flex flex-col justify-center items-center text-center text-white px-4">
+          <h2 class="text-xl md:text-2xl font-medium mb-2">EPA & DOT Compliant</h2>
+          <h1 class="text-4xl md:text-6xl font-bold mb-4">Legal Performance Upgrades</h1>
+          <div class="flex flex-col sm:flex-row gap-4 mt-4">
+            <a href="#products" class="bg-red-600 text-white font-semibold px-6 py-2 rounded-full hover:bg-red-700 transition duration-300">SHOP EXHAUSTS</a>
+            <a href="compliance.html" class="bg-transparent border-2 border-white text-white font-semibold px-6 py-2 rounded-full hover:bg-white hover:text-black transition duration-300">VIEW CERTIFICATIONS</a>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Pagination Dots -->
+    <div class="swiper-pagination !bottom-6"></div>
+  </div>
+</section>
+
+
+<section class="bg-white py-10 px-4" id="products">
+  <div class="max-w-7xl mx-auto">
+    <div class="grid grid-cols-2 md:grid-cols-4 gap-6">
+      <!-- Kategori 1 -->
+      <div class="bg-gray-100 flex flex-col items-center p-6 rounded-lg transition-all duration-300 hover:shadow-lg hover:-translate-y-1">
+        <h3 class="font-extrabold uppercase text-center text-lg mb-1">Road Glide</h3>
+        <a href="#" class="text-sm text-gray-700 mb-4 hover:underline">Learn More &gt;</a>
+        <img src="assets/img/4.png" alt="Vance & Hines exhaust for Road Glide motorcycle" class="h-40 object-contain" loading="lazy" width="200" height="160">
+      </div>
+      <!-- Kategori 2 -->
+      <div class="bg-gray-100 flex flex-col items-center p-6 rounded-lg transition-all duration-300 hover:shadow-lg hover:-translate-y-1">
+        <h3 class="font-extrabold uppercase text-center text-lg mb-1">Sportster</h3>
+        <a href="#" class="text-sm text-gray-700 mb-4 hover:underline">Learn More &gt;</a>
+        <img src="assets/img/5.png" alt="Vance & Hines exhaust for Sportster motorcycle" class="h-40 object-contain" loading="lazy" width="200" height="160">
+      </div>
+      <!-- Kategori 3 -->
+      <div class="bg-gray-100 flex flex-col items-center p-6 rounded-lg transition-all duration-300 hover:shadow-lg hover:-translate-y-1">
+        <h3 class="font-extrabold uppercase text-center text-lg mb-1">Chopper</h3>
+        <a href="#" class="text-sm text-gray-700 mb-4 hover:underline">Learn More &gt;</a>
+        <img src="assets/img/6.png" alt="Vance & Hines exhaust for Chopper motorcycle" class="h-40 object-contain" loading="lazy" width="200" height="160">
+      </div>
+      <!-- Kategori 4 -->
+      <div class="bg-gray-100 flex flex-col items-center p-6 rounded-lg transition-all duration-300 hover:shadow-lg hover:-translate-y-1">
+        <h3 class="font-extrabold uppercase text-center text-lg mb-1">Road Glide</h3>
+        <a href="#" class="text-sm text-gray-700 mb-4 hover:underline">Learn More &gt;</a>
+        <img src="assets/img/4.png" alt="Vance & Hines exhaust for Road Glide motorcycle" class="h-40 object-contain" loading="lazy" width="200" height="160">
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- High Performance Section -->
+<section class="py-12 px-4 bg-white" id="high-performance">
+  <div class="grid grid-cols-1 lg:grid-cols-2 gap-6">
+    <!-- Kolom Kiri: Gambar besar -->
+    <div class="relative group" data-aos="fade-up">
+      <img src="assets/img/1.png" alt="Vance & Hines exhaust on Harley Davidson motorcycle"
+        class="w-full h-full object-cover rounded-lg group-hover:scale-105 transition-transform duration-300">
+      <div class="absolute bottom-0 left-0 right-0 bg-black bg-opacity-60 p-4 rounded-b-lg">
+        <p class="text-sm text-gray-300">04 August 2025</p>
+        <h3 class="text-2xl font-semibold text-white">High Performance</h3>
+      </div>
+    </div>
+
+    <!-- Kolom Kanan: 2 gambar kecil -->
+    <div class="grid grid-cols-1 gap-6">
+      <!-- Gambar atas -->
+      <div class="relative group" data-aos="fade-up" data-aos-delay="150">
+        <img src="assets/img/2.png" alt="Custom exhaust system for racing motorcycle"
+          class="w-full h-64 object-cover rounded-lg group-hover:scale-105 transition-transform duration-300">
+        <div class="absolute bottom-0 left-0 right-0 bg-black bg-opacity-60 p-4 rounded-b-lg">
+          <p class="text-sm text-gray-300">04 August 2025</p>
+          <h3 class="text-xl font-semibold text-white">High Performance</h3>
+        </div>
+      </div>
+
+      <!-- Gambar bawah -->
+      <div class="relative group" data-aos="fade-up" data-aos-delay="300">
+        <img src="assets/img/3.png" alt="Motorcycle with Vance & Hines exhaust system"
+          class="w-full h-64 object-cover rounded-lg group-hover:scale-105 transition-transform duration-300">
+        <div class="absolute bottom-0 left-0 right-0 bg-black bg-opacity-60 p-4 rounded-b-lg">
+          <p class="text-sm text-gray-300">04 August 2025</p>
+          <h3 class="text-xl font-semibold text-white">High Performance</h3>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+
+<!-- About / Newsletter / Shop Section -->
+<section class="py-12 px-4">
+  <div class="max-w-7xl mx-auto grid grid-cols-1 md:grid-cols-3 gap-6">
+
+    <!-- About Us -->
+    <div class="relative h-64 md:h-80 overflow-hidden group rounded-lg">
+      <img
+        src="assets/img/7.png"
+        alt="Vance & Hines team at workshop"
+        class="absolute inset-0 w-full h-full object-cover transition-transform duration-500 group-hover:scale-110"
+      />
+      <div class="absolute inset-0 bg-black bg-opacity-60 flex flex-col items-center justify-center text-center px-4 backdrop-blur-none group-hover:backdrop-blur-sm transition-all duration-500">
+        <h3 class="text-2xl font-bold text-white uppercase tracking-wide">About Us</h3>
+        <p class="text-white mt-1">Who We Are</p>
+      </div>
+    </div>
+
+    <!-- Newsletter -->
+    <div class="bg-white flex flex-col items-center justify-center text-center py-8 px-6 border border-gray-200 rounded-lg shadow-sm">
+      <h3 class="text-2xl font-bold uppercase tracking-wide mb-2">Newsletter</h3>
+      <p class="text-gray-600 mb-4 text-sm">
+        Get the latest news and promotional offers
+      </p>
+      <form class="w-full flex flex-col gap-3">
+        <input
+          type="email"
+          placeholder="Your Email Address"
+          class="w-full border border-gray-300 rounded-full py-2 px-4 focus:outline-none focus:ring-2 focus:ring-red-500 text-center"
+          required
+        />
+        <button
+          type="submit"
+          class="bg-red-600 hover:bg-red-700 text-white rounded-full py-2 font-semibold uppercase transition-colors duration-300"
+        >
+          Subscribe
+        </button>
+      </form>
+    </div>
+
+    <!-- Shop Exhaust -->
+    <div class="relative h-64 md:h-80 overflow-hidden group rounded-lg">
+      <img
+        src="assets/img/8.png"
+        alt="Vance & Hines exhaust products showcase"
+        class="absolute inset-0 w-full h-full object-cover transition-transform duration-500 group-hover:scale-110"
+      />
+      <div class="absolute inset-0 bg-black bg-opacity-60 flex flex-col items-center justify-center text-center px-4 backdrop-blur-none group-hover:backdrop-blur-sm transition-all duration-500">
+        <h3 class="text-2xl font-bold text-white uppercase tracking-wide">Shop Exhaust</h3>
+        <p class="text-white mt-1">E-money & Cryptocurrency</p>
+      </div>
+    </div>
+
+  </div>
+</section>
+
+
+<section class="py-12 px-4 bg-white">
+  <div class="max-w-5xl mx-auto text-center">
+    <!-- Judul Utama -->
+    <h2 class="text-3xl md:text-4xl font-extrabold uppercase mb-2" data-aos="fade-up">
+      Vance & Hines is your Stage 1 Headquarters
+    </h2>
+    <p class="italic text-lg text-gray-700 mb-4" data-aos="fade-up" data-aos-delay="100">
+      We’re the One-Stop Shop for Your Complete Stage 1 Performance Upgrade
+    </p>
+    <!-- Gambar Motor dengan Parallax -->
+    <div class="relative flex justify-center mb-8 overflow-hidden" style="height: 300px">
+      <img
+        src="assets/img/9.png"
+        alt="Motorcycle with Stage 1 performance upgrade"
+        class="max-w-full h-auto object-contain parallax-img"
+        data-speed="0.5"
+      />
+    </div>
+
+    <h3 class="text-2xl md:text-3xl font-extrabold uppercase mb-2" data-aos="fade-up">
+      Vance & Hines Racing Legacy
+    </h3>
+    <p class="italic text-lg text-gray-700 mb-6" data-aos="fade-up" data-aos-delay="100">
+      We’re the One-Stop Shop for Your Complete Stage 1 Performance Upgrade
+    </p>
+
+    <a href="#products"
+      class="inline-block border border-black text-black uppercase font-semibold py-2 px-6 rounded-full hover:bg-black hover:text-white transition-colors duration-300"
+      data-aos="fade-up" data-aos-delay="200"
+    >
+      See More Products
+    </a>
+  </div>
+</section>
+
+<section class="relative w-full h-[50vh] bg-cover bg-center" style="background-image: url('assets/img/1.png');">
+  <!-- Overlay hitam transparan -->
+  <div class="absolute inset-0 bg-black bg-opacity-50"></div>
+
+  <!-- Konten di tengah -->
+  <div class="relative z-10 flex flex-col items-center justify-center h-full text-center text-white px-4">
+    <h2 class="text-2xl md:text-4xl font-bold uppercase mb-2 tracking-wide">
+      Vance & Hines Racing
+    </h2>
+    <p class="text-xs md:text-base mb-4 tracking-widest">
+      Est. 2025 - Indonesia, Asia Tenggara
+    </p>
+    <a href="about.html" class="px-5 py-1.5 border-2 border-white text-white rounded-full uppercase text-xs hover:bg-white hover:text-black transition-all duration-300">
+      Take a Tour
+    </a>
+  </div>
+</section>
+
+<footer class="bg-black text-white px-6 md:px-12 py-10">
+  <!-- Grid Atas -->
+  <div class="grid grid-cols-1 md:grid-cols-4 gap-8 mb-10">
+
+    <!-- Kolom 1: Subscribe + Sosial Media -->
+    <div>
+      <h3 class="text-lg font-bold mb-4">Subscribe</h3>
+      <form class="flex items-center border border-gray-600 rounded overflow-hidden mb-4">
+        <input type="email" placeholder="Your email" class="bg-black text-white px-3 py-2 w-full outline-none" required />
+        <button type="submit" class="bg-red-600 px-4 py-2 text-white hover:bg-red-700">
+          Subscribe
+        </button>
+      </form>
+      <div class="flex gap-4 text-xl">
+        <a href="#" class="hover:text-red-500" aria-label="Facebook"><i class="fab fa-facebook-f"></i></a>
+        <a href="#" class="hover:text-red-500" aria-label="Instagram"><i class="fab fa-instagram"></i></a>
+        <a href="#" class="hover:text-red-500" aria-label="Twitter"><i class="fab fa-twitter"></i></a>
+        <a href="#" class="hover:text-red-500" aria-label="YouTube"><i class="fab fa-youtube"></i></a>
+      </div>
+    </div>
+
+    <!-- Kolom 2: Products -->
+    <div>
+      <h3 class="text-lg font-bold mb-4">Products</h3>
+      <ul class="space-y-2 text-sm">
+        <li><a href="#products" class="hover:text-red-500">Exhaust Systems</a></li>
+        <li><a href="#products" class="hover:text-red-500">Fuel Systems</a></li>
+        <li><a href="#products" class="hover:text-red-500">Air Intakes</a></li>
+        <li><a href="#products" class="hover:text-red-500">Accessories</a></li>
+      </ul>
+    </div>
+
+    <!-- Kolom 3: Connect -->
+    <div>
+      <h3 class="text-lg font-bold mb-4">Connect</h3>
+      <ul class="space-y-2 text-sm">
+        <li><a href="#" class="hover:text-red-500">Contact Us</a></li>
+        <li><a href="#" class="hover:text-red-500">Support</a></li>
+        <li><a href="#" class="hover:text-red-500">Dealer Locator</a></li>
+        <li><a href="#" class="hover:text-red-500">FAQs</a></li>
+      </ul>
+    </div>
+
+    <!-- Kolom 4: Company -->
+    <div>
+      <h3 class="text-lg font-bold mb-4">Company</h3>
+      <ul class="space-y-2 text-sm">
+        <li><a href="about.html" class="hover:text-red-500">About Us</a></li>
+        <li><a href="#" class="hover:text-red-500">Careers</a></li>
+        <li><a href="#" class="hover:text-red-500">Terms & Conditions</a></li>
+        <li><a href="#" class="hover:text-red-500">Privacy Policy</a></li>
+      </ul>
+    </div>
+  </div>
+
+  <!-- Bawah: Copyright -->
+  <div class="border-t border-gray-700 pt-6 text-sm flex flex-col md:flex-row items-center justify-between gap-4">
+    <p>© <span id="currentYear"></span> Vance & Hines. All rights reserved.</p>
+    <div class="flex items-center gap-4">
+      <img src="https://upload.wikimedia.org/wikipedia/commons/5/5e/Visa_Inc._logo.svg" alt="Visa" class="h-5 object-contain" loading="lazy" />
+      <img src="https://upload.wikimedia.org/wikipedia/commons/2/2a/Mastercard-logo.svg" alt="MasterCard" class="h-5 object-contain" loading="lazy" />
+      <img src="https://upload.wikimedia.org/wikipedia/commons/b/b5/PayPal.svg" alt="PayPal" class="h-5 object-contain" loading="lazy" />
+      <img src="https://upload.wikimedia.org/wikipedia/commons/4/46/Bitcoin.svg" alt="Crypto" class="h-5 object-contain" loading="lazy" />
+    </div>
+  </div>
+</footer>
+
+
+<script src="https://cdn.jsdelivr.net/npm/aos@2.3.4/dist/aos.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/swiper@10/swiper-bundle.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/simple-parallax-js@5.6.2/dist/simpleParallax.min.js"></script>
+<script>
+    // Fungsi toggle sidebar
+    function toggleSidebar() {
+      const sidebar = document.getElementById('mobileSidebar');
+      const overlay = document.getElementById('sidebarOverlay');
+      sidebar.classList.toggle('-translate-x-full');
+      overlay.classList.toggle('hidden');
+    }
+
+    // Inisialisasi Swiper
+    const swiper = new Swiper(".heroSwiper", {
+      loop: true,
+      autoplay: {
+        delay: 4000,
+        disableOnInteraction: false,
+      },
+      pagination: {
+        el: ".swiper-pagination",
+        clickable: true,
+      },
+      effect: "fade",
+    });
+
+    // Inisialisasi AOS setelah DOM selesai dimuat
+    document.addEventListener("DOMContentLoaded", function () {
+      // Inisialisasi AOS
+      AOS.init({
+        duration: 800,
+        once: true,
+        offset: 50
+      });
+
+      // Inisialisasi parallax
+      var images = document.querySelectorAll(".parallax-img");
+      new simpleParallax(images, {
+        scale: 1.2,
+        delay: 0.2,
+        transition: 'cubic-bezier(0,0,0,1)',
+        orientation: 'up'
+      });
+
+      // Set tahun di footer
+      document.getElementById('currentYear').textContent = new Date().getFullYear();
+
+      // Event listener untuk keyboard (ESC)
+      document.addEventListener('keydown', (e) => {
+        const sidebar = document.getElementById('mobileSidebar');
+        if(e.key === 'Escape' && !sidebar.classList.contains('-translate-x-full')) {
+          toggleSidebar();
+        }
+      });
+    });
+
+    // Hide navbar saat scroll down (opsional)
+    let lastScrollTop = 0;
+    window.addEventListener('scroll', function() {
+      let scrollTop = window.scrollY || document.documentElement.scrollTop;
+      const navbar = document.getElementById('navbar');
+      
+      if (scrollTop > lastScrollTop && scrollTop > 100) {
+        // Scroll down
+        navbar.style.transform = 'translateY(-100%)';
+      } else {
+        // Scroll up
+        navbar.style.transform = 'translateY(0)';
+      }
+      lastScrollTop = scrollTop;
+    });
+</script>
+</body>
+</html>

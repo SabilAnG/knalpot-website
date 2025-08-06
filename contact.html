@@ -1,0 +1,465 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Contact Us - Vance & Hines Racing</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/swiper@10/swiper-bundle.min.css"/>
+  <link href="https://cdn.jsdelivr.net/npm/aos@2.3.4/dist/aos.css" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css" crossorigin="anonymous" />
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            'harley-orange': '#ff6600',
+            'harley-black': '#121212',
+            'harley-red': '#b90000',
+          }
+        }
+      }
+    }
+  </script>
+</head>
+<body class="bg-white text-gray-800">
+  <!-- Navbar -->
+  <nav id="navbar" class="bg-white shadow-md py-3 px-4 flex items-center justify-between fixed top-0 left-0 right-0 z-50 transition-transform duration-300">
+    <!-- Logo -->
+    <div class="flex items-center space-x-2">
+      <img src="https://www.freepnglogos.com/uploads/speed-racer-png-logo/racing-eshop-stickers-png-logo-31.png" alt="Vance & Hines Racing Logo" class="h-10 w-auto">
+    </div>
+
+    <!-- Desktop Menu -->
+    <ul class="hidden md:flex space-x-6 text-black font-sans">
+      <li><a href="index.html" class="hover:text-harley-red">Home</a></li>
+      <li><a href="products.html" class="hover:text-harley-red">Products</a></li>
+      <li><a href="news.html" class="hover:text-harley-red">News</a></li>
+      <li><a href="about.html" class="hover:text-harley-red">About</a></li>
+      <li><a href="contact.html" class="text-harley-red font-semibold">Contact Support</a></li>
+    </ul>
+
+    <!-- Icons & Hamburger -->
+    <div class="flex items-center space-x-4 text-black text-lg md:space-x-6">
+      <a href="#" aria-label="Language Selection"><i class="fas fa-globe"></i></a>
+      <a href="#" aria-label="Shopping Cart"><i class="fas fa-shopping-cart"></i></a>
+      <a href="#" aria-label="User Account"><i class="fas fa-user"></i></a>
+
+      <!-- Hamburger (Mobile only) -->
+      <button class="md:hidden text-xl" aria-label="Toggle Menu" onclick="toggleSidebar()">
+        <i class="fas fa-bars"></i>
+      </button>
+    </div>
+  </nav>
+
+  <!-- Sidebar -->
+  <div id="mobileSidebar" class="fixed top-0 left-0 w-64 h-full bg-white text-black transform -translate-x-full transition-transform duration-300 z-50">
+    <div class="flex justify-between items-center p-4 border-b border-gray-700">
+      <h2 class="text-lg font-bold">Menu</h2>
+      <button onclick="toggleSidebar()" aria-label="Close Menu"><i class="fas fa-times text-black text-xl"></i></button>
+    </div>
+    <ul class="flex flex-col space-y-4 p-4">
+      <li><a href="index.html" class="hover:text-harley-red">Home</a></li>
+      <li><a href="products.html" class="hover:text-harley-red">Products</a></li>
+      <li><a href="news.html" class="hover:text-harley-red">News</a></li>
+      <li><a href="about.html" class="hover:text-harley-red">About</a></li>
+      <li><a href="contact.html" class="text-harley-red font-semibold">Contact Support</a></li>
+    </ul>
+  </div>
+
+  <!-- Overlay (optional blur background) -->
+  <div id="sidebarOverlay" class="hidden fixed inset-0 bg-black bg-opacity-50 z-40" onclick="toggleSidebar()"></div>
+
+  <!-- Contact Hero Section -->
+  <section class="relative w-full h-[50vh] bg-cover bg-center" style="background-image: linear-gradient(rgba(0,0,0,0.7), rgba(0,0,0,0.7)), url('assets/img/1.png');">
+    <div class="absolute inset-0 flex flex-col items-center justify-center text-center text-white px-4">
+      <h1 class="text-4xl md:text-6xl font-bold uppercase mb-4 tracking-wider" data-aos="fade-up">Contact Us</h1>
+      <p class="text-xl max-w-3xl mx-auto" data-aos="fade-up" data-aos-delay="100">
+        Get in touch with our Harley-Davidson exhaust specialists
+      </p>
+    </div>
+  </section>
+
+  <!-- Main Contact Section -->
+  <section class="py-16 px-4 md:px-8 bg-white">
+    <div class="max-w-7xl mx-auto grid grid-cols-1 lg:grid-cols-3 gap-12">
+      <!-- Contact Information -->
+      <div class="lg:col-span-1" data-aos="fade-right">
+        <div class="bg-harley-black text-white p-8 rounded-xl shadow-xl">
+          <h2 class="text-2xl font-bold uppercase mb-6">Our Contact Info</h2>
+          
+          <div class="space-y-6">
+            <!-- Address -->
+            <div class="flex items-start">
+              <div class="bg-harley-red p-3 rounded-full mr-4 flex-shrink-0">
+                <i class="fas fa-map-marker-alt text-white text-xl"></i>
+              </div>
+              <div>
+                <h3 class="font-bold text-lg mb-1">Address</h3>
+                <p class="text-gray-300">Jalan Harley Davidson No. 88<br>Jakarta Selatan, 12560<br>Indonesia</p>
+              </div>
+            </div>
+            
+            <!-- Phone -->
+            <div class="flex items-start">
+              <div class="bg-harley-red p-3 rounded-full mr-4 flex-shrink-0">
+                <i class="fas fa-phone-alt text-white text-xl"></i>
+              </div>
+              <div>
+                <h3 class="font-bold text-lg mb-1">Phone</h3>
+                <p class="text-gray-300">+62 21 8888 7777<br>+62 812 3456 7890 (WhatsApp)</p>
+              </div>
+            </div>
+            
+            <!-- Email -->
+            <div class="flex items-start">
+              <div class="bg-harley-red p-3 rounded-full mr-4 flex-shrink-0">
+                <i class="fas fa-envelope text-white text-xl"></i>
+              </div>
+              <div>
+                <h3 class="font-bold text-lg mb-1">Email</h3>
+                <p class="text-gray-300">support@vancehines.co.id<br>sales@vancehines.co.id</p>
+              </div>
+            </div>
+            
+            <!-- Hours -->
+            <div class="flex items-start">
+              <div class="bg-harley-red p-3 rounded-full mr-4 flex-shrink-0">
+                <i class="fas fa-clock text-white text-xl"></i>
+              </div>
+              <div>
+                <h3 class="font-bold text-lg mb-1">Working Hours</h3>
+                <p class="text-gray-300">
+                  Monday-Friday: 9AM - 6PM<br>
+                  Saturday: 10AM - 4PM<br>
+                  Sunday: Closed
+                </p>
+              </div>
+            </div>
+          </div>
+          
+          <!-- Social Media -->
+          <div class="mt-8 pt-6 border-t border-gray-700">
+            <h3 class="font-bold text-lg mb-4">Connect With Us</h3>
+            <div class="flex gap-4 text-2xl">
+              <a href="#" class="hover:text-harley-orange" aria-label="Facebook"><i class="fab fa-facebook-f"></i></a>
+              <a href="#" class="hover:text-harley-orange" aria-label="Instagram"><i class="fab fa-instagram"></i></a>
+              <a href="#" class="hover:text-harley-orange" aria-label="YouTube"><i class="fab fa-youtube"></i></a>
+              <a href="#" class="hover:text-harley-orange" aria-label="WhatsApp"><i class="fab fa-whatsapp"></i></a>
+            </div>
+          </div>
+        </div>
+      </div>
+      
+      <!-- Contact Form & Map -->
+      <div class="lg:col-span-2" data-aos="fade-left">
+        <!-- Contact Form -->
+        <div class="bg-gray-50 p-8 rounded-xl shadow-md mb-10">
+          <h2 class="text-2xl font-bold uppercase mb-2">Send Us a Message</h2>
+          <p class="text-gray-600 mb-6">Have questions about our Harley exhaust systems? We're here to help!</p>
+          
+          <form class="space-y-6">
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+              <div>
+                <label for="name" class="block text-gray-700 font-medium mb-2">Your Name</label>
+                <input type="text" id="name" class="w-full px-4 py-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-harley-red focus:outline-none" placeholder="John Doe" required>
+              </div>
+              
+              <div>
+                <label for="email" class="block text-gray-700 font-medium mb-2">Email Address</label>
+                <input type="email" id="email" class="w-full px-4 py-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-harley-red focus:outline-none" placeholder="john@example.com" required>
+              </div>
+            </div>
+            
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+              <div>
+                <label for="phone" class="block text-gray-700 font-medium mb-2">Phone Number</label>
+                <input type="tel" id="phone" class="w-full px-4 py-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-harley-red focus:outline-none" placeholder="+62 812 3456 7890">
+              </div>
+              
+              <div>
+                <label for="subject" class="block text-gray-700 font-medium mb-2">Subject</label>
+                <select id="subject" class="w-full px-4 py-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-harley-red focus:outline-none">
+                  <option value="">Select a subject</option>
+                  <option value="product">Product Inquiry</option>
+                  <option value="technical">Technical Support</option>
+                  <option value="installation">Installation Help</option>
+                  <option value="order">Order Status</option>
+                  <option value="other">Other</option>
+                </select>
+              </div>
+            </div>
+            
+            <div>
+              <label for="message" class="block text-gray-700 font-medium mb-2">Your Message</label>
+              <textarea id="message" rows="5" class="w-full px-4 py-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-harley-red focus:outline-none" placeholder="Tell us about your Harley exhaust needs..."></textarea>
+            </div>
+            
+            <div class="flex items-center">
+              <input type="checkbox" id="subscribe" class="mr-3 w-5 h-5 text-harley-red focus:ring-harley-red">
+              <label for="subscribe" class="text-gray-600">Subscribe to our newsletter for Harley exhaust tips and promotions</label>
+            </div>
+            
+            <button type="submit" class="w-full bg-harley-red hover:bg-harley-orange text-white font-bold py-3 px-6 rounded-lg uppercase transition-colors duration-300">
+              Send Message
+            </button>
+          </form>
+        </div>
+        
+        <!-- Google Map -->
+        <div class="bg-gray-50 p-8 rounded-xl shadow-md">
+          <h2 class="text-2xl font-bold uppercase mb-6">Find Our Workshop</h2>
+          <div class="aspect-w-16 aspect-h-9 rounded-lg overflow-hidden">
+            <!-- Google Maps iframe -->
+            <iframe 
+              src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3966.521260322283!2d106.8195613506394!3d-6.194741395493371!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x2e69f5390917b759%3A0x6b45e839560a52ab!2sJakarta%20Selatan%2C%20Kota%20Jakarta%20Selatan%2C%20Daerah%20Khusus%20Ibukota%20Jakarta!5e0!3m2!1sid!2sid!4v1623831384004!5m2!1sid!2sid" 
+              class="w-full h-96 border-0" 
+              allowfullscreen="" 
+              loading="lazy"
+              title="Vance & Hines Location">
+            </iframe>
+          </div>
+          
+          <div class="mt-6 flex flex-col sm:flex-row gap-4">
+            <a href="#" class="flex-1 bg-harley-black text-white py-3 px-6 rounded-lg text-center hover:bg-gray-800 transition-colors duration-300">
+              <i class="fas fa-directions mr-2"></i> Get Directions
+            </a>
+            <a href="#" class="flex-1 bg-harley-red text-white py-3 px-6 rounded-lg text-center hover:bg-harley-orange transition-colors duration-300">
+              <i class="fab fa-whatsapp mr-2"></i> Chat on WhatsApp
+            </a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- FAQ Section -->
+  <section class="py-16 px-4 bg-gray-50">
+    <div class="max-w-4xl mx-auto">
+      <div class="text-center mb-16">
+        <h2 class="text-3xl font-bold uppercase mb-3" data-aos="fade-up">Frequently Asked Questions</h2>
+        <div class="w-24 h-1 bg-harley-red mx-auto mb-4" data-aos="fade-up" data-aos-delay="100"></div>
+        <p class="max-w-2xl mx-auto text-gray-600" data-aos="fade-up" data-aos-delay="200">
+          Common questions about our Harley-Davidson exhaust systems
+        </p>
+      </div>
+
+      <div class="space-y-4">
+        <!-- FAQ Item 1 -->
+        <div class="bg-white rounded-xl overflow-hidden shadow-md" data-aos="fade-up">
+          <button class="faq-question w-full flex justify-between items-center p-6 text-left font-bold text-lg">
+            <span>How do I choose the right exhaust for my Harley model?</span>
+            <i class="fas fa-chevron-down transition-transform"></i>
+          </button>
+          <div class="faq-answer px-6 pb-6 hidden">
+            <p class="text-gray-600">
+              We have exhaust systems specifically designed for different Harley models. Visit our Products page and use our model selector tool, or contact our support team with your bike's model and year for personalized recommendations.
+            </p>
+          </div>
+        </div>
+
+        <!-- FAQ Item 2 -->
+        <div class="bg-white rounded-xl overflow-hidden shadow-md" data-aos="fade-up" data-aos-delay="100">
+          <button class="faq-question w-full flex justify-between items-center p-6 text-left font-bold text-lg">
+            <span>Do your exhaust systems require a fuel tuner?</span>
+            <i class="fas fa-chevron-down transition-transform"></i>
+          </button>
+          <div class="faq-answer px-6 pb-6 hidden">
+            <p class="text-gray-600">
+              For most Stage 1 exhaust upgrades, we recommend pairing with a fuel tuner to optimize performance. Our Vance & Hines FuelPak FP3 is specifically designed to work with our exhaust systems and provides optimal tuning for your Harley.
+            </p>
+          </div>
+        </div>
+
+        <!-- FAQ Item 3 -->
+        <div class="bg-white rounded-xl overflow-hidden shadow-md" data-aos="fade-up" data-aos-delay="200">
+          <button class="faq-question w-full flex justify-between items-center p-6 text-left font-bold text-lg">
+            <span>What is the warranty on your exhaust systems?</span>
+            <i class="fas fa-chevron-down transition-transform"></i>
+          </button>
+          <div class="faq-answer px-6 pb-6 hidden">
+            <p class="text-gray-600">
+              Our exhaust systems come with a 1-year limited warranty against manufacturing defects. The warranty does not cover damage from improper installation, accidents, or normal wear and tear. Chrome finishes have a 90-day warranty against peeling or flaking under normal use.
+            </p>
+          </div>
+        </div>
+
+        <!-- FAQ Item 4 -->
+        <div class="bg-white rounded-xl overflow-hidden shadow-md" data-aos="fade-up">
+          <button class="faq-question w-full flex justify-between items-center p-6 text-left font-bold text-lg">
+            <span>Do you offer installation services?</span>
+            <i class="fas fa-chevron-down transition-transform"></i>
+          </button>
+          <div class="faq-answer px-6 pb-6 hidden">
+            <p class="text-gray-600">
+              Yes, our Jakarta workshop offers professional installation services. Installation typically takes 2-4 hours depending on the model and exhaust system. We recommend scheduling an appointment in advance to ensure availability.
+            </p>
+          </div>
+        </div>
+
+        <!-- FAQ Item 5 -->
+        <div class="bg-white rounded-xl overflow-hidden shadow-md" data-aos="fade-up" data-aos-delay="100">
+          <button class="faq-question w-full flex justify-between items-center p-6 text-left font-bold text-lg">
+            <span>How loud are your exhaust systems?</span>
+            <i class="fas fa-chevron-down transition-transform"></i>
+          </button>
+          <div class="faq-answer px-6 pb-6 hidden">
+            <p class="text-gray-600">
+              We offer exhaust systems at different sound levels. Our "Quiet" series meets most local noise regulations while providing enhanced performance. The "Competition" series offers the iconic Harley rumble at higher decibel levels. You can compare sound clips on each product page.
+            </p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- CTA Section -->
+  <section class="py-16 px-4 bg-harley-black text-white">
+    <div class="max-w-4xl mx-auto text-center">
+      <h2 class="text-3xl font-bold uppercase mb-4" data-aos="fade-up">Need Immediate Assistance?</h2>
+      <p class="text-xl mb-8 max-w-2xl mx-auto" data-aos="fade-up" data-aos-delay="100">
+        Our Harley exhaust specialists are ready to help you with any questions
+      </p>
+      
+      <div class="flex flex-col sm:flex-row gap-4 justify-center" data-aos="fade-up" data-aos-delay="200">
+        <a href="tel:+622188887777" class="bg-harley-red hover:bg-harley-orange text-white font-bold py-3 px-8 rounded-lg inline-flex items-center justify-center transition-colors duration-300">
+          <i class="fas fa-phone-alt mr-3"></i> Call Now: +62 21 8888 7777
+        </a>
+        <a href="#" class="bg-white text-harley-black font-bold py-3 px-8 rounded-lg inline-flex items-center justify-center hover:bg-gray-200 transition-colors duration-300">
+          <i class="fab fa-whatsapp mr-3 text-green-500"></i> WhatsApp Chat
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <footer class="bg-black text-white px-6 md:px-12 py-10">
+    <!-- Grid Atas -->
+    <div class="grid grid-cols-1 md:grid-cols-4 gap-8 mb-10">
+  
+      <!-- Kolom 1: Subscribe + Sosial Media -->
+      <div>
+        <h3 class="text-lg font-bold mb-4">Subscribe</h3>
+        <form class="flex items-center border border-gray-600 rounded overflow-hidden mb-4">
+          <input type="email" placeholder="Your email" class="bg-black text-white px-3 py-2 w-full outline-none" required />
+          <button type="submit" class="bg-red-600 px-4 py-2 text-white hover:bg-red-700">
+            Subscribe
+          </button>
+        </form>
+        <div class="flex gap-4 text-xl">
+          <a href="#" class="hover:text-red-500" aria-label="Facebook"><i class="fab fa-facebook-f"></i></a>
+          <a href="#" class="hover:text-red-500" aria-label="Instagram"><i class="fab fa-instagram"></i></a>
+          <a href="#" class="hover:text-red-500" aria-label="Twitter"><i class="fab fa-twitter"></i></a>
+          <a href="#" class="hover:text-red-500" aria-label="YouTube"><i class="fab fa-youtube"></i></a>
+        </div>
+      </div>
+  
+      <!-- Kolom 2: Products -->
+      <div>
+        <h3 class="text-lg font-bold mb-4">Products</h3>
+        <ul class="space-y-2 text-sm">
+          <li><a href="products.html" class="hover:text-red-500">Exhaust Systems</a></li>
+          <li><a href="products.html" class="hover:text-red-500">Fuel Systems</a></li>
+          <li><a href="products.html" class="hover:text-red-500">Air Intakes</a></li>
+          <li><a href="products.html" class="hover:text-red-500">Accessories</a></li>
+        </ul>
+      </div>
+  
+      <!-- Kolom 3: Connect -->
+      <div>
+        <h3 class="text-lg font-bold mb-4">Connect</h3>
+        <ul class="space-y-2 text-sm">
+          <li><a href="contact.html" class="hover:text-red-500">Contact Us</a></li>
+          <li><a href="contact.html" class="hover:text-red-500">Support</a></li>
+          <li><a href="#" class="hover:text-red-500">Dealer Locator</a></li>
+          <li><a href="#" class="hover:text-red-500">FAQs</a></li>
+        </ul>
+      </div>
+  
+      <!-- Kolom 4: Company -->
+      <div>
+        <h3 class="text-lg font-bold mb-4">Company</h3>
+        <ul class="space-y-2 text-sm">
+          <li><a href="about.html" class="hover:text-red-500">About Us</a></li>
+          <li><a href="news.html" class="hover:text-red-500">News</a></li>
+          <li><a href="#" class="hover:text-red-500">Terms & Conditions</a></li>
+          <li><a href="#" class="hover:text-red-500">Privacy Policy</a></li>
+        </ul>
+      </div>
+    </div>
+  
+    <!-- Bawah: Copyright -->
+    <div class="border-t border-gray-700 pt-6 text-sm flex flex-col md:flex-row items-center justify-between gap-4">
+      <p>© <span id="currentYear"></span> Vance & Hines. All rights reserved.</p>
+      <div class="flex items-center gap-4">
+        <img src="https://upload.wikimedia.org/wikipedia/commons/5/5e/Visa_Inc._logo.svg" alt="Visa" class="h-5 object-contain" loading="lazy" />
+        <img src="https://upload.wikimedia.org/wikipedia/commons/2/2a/Mastercard-logo.svg" alt="MasterCard" class="h-5 object-contain" loading="lazy" />
+        <img src="https://upload.wikimedia.org/wikipedia/commons/b/b5/PayPal.svg" alt="PayPal" class="h-5 object-contain" loading="lazy" />
+        <img src="https://upload.wikimedia.org/wikipedia/commons/4/46/Bitcoin.svg" alt="Crypto" class="h-5 object-contain" loading="lazy" />
+      </div>
+    </div>
+  </footer>
+
+  <script src="https://cdn.jsdelivr.net/npm/aos@2.3.4/dist/aos.js"></script>
+  <script>
+    // Fungsi toggle sidebar
+    function toggleSidebar() {
+      const sidebar = document.getElementById('mobileSidebar');
+      const overlay = document.getElementById('sidebarOverlay');
+      sidebar.classList.toggle('-translate-x-full');
+      overlay.classList.toggle('hidden');
+    }
+
+    // Inisialisasi AOS setelah DOM selesai dimuat
+    document.addEventListener("DOMContentLoaded", function () {
+      // Inisialisasi AOS
+      AOS.init({
+        duration: 800,
+        once: true,
+        offset: 50
+      });
+
+      // Set tahun di footer
+      document.getElementById('currentYear').textContent = new Date().getFullYear();
+
+      // Event listener untuk keyboard (ESC)
+      document.addEventListener('keydown', (e) => {
+        const sidebar = document.getElementById('mobileSidebar');
+        if(e.key === 'Escape' && !sidebar.classList.contains('-translate-x-full')) {
+          toggleSidebar();
+        }
+      });
+
+      // FAQ Accordion
+      const faqQuestions = document.querySelectorAll('.faq-question');
+      faqQuestions.forEach(question => {
+        question.addEventListener('click', () => {
+          const answer = question.nextElementSibling;
+          const icon = question.querySelector('i');
+          
+          // Toggle answer visibility
+          answer.classList.toggle('hidden');
+          
+          // Rotate icon
+          icon.classList.toggle('rotate-180');
+        });
+      });
+    });
+
+    // Hide navbar saat scroll down
+    let lastScrollTop = 0;
+    window.addEventListener('scroll', function() {
+      let scrollTop = window.scrollY || document.documentElement.scrollTop;
+      const navbar = document.getElementById('navbar');
+      
+      if (scrollTop > lastScrollTop && scrollTop > 100) {
+        // Scroll down
+        navbar.style.transform = 'translateY(-100%)';
+      } else {
+        // Scroll up
+        navbar.style.transform = 'translateY(0)';
+      }
+      lastScrollTop = scrollTop;
+    });
+  </script>
+</body>
+</html>
